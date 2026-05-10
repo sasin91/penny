@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "router": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "AI Router",
+      "options": {
+        "baseURL": "http://localhost:3999/v1",
+        "apiKey": "router-local"
+      },
+      "models": {
+        "auto": {
+          "name": "Auto Router",
+          "limit": {
+            "context": 200000,
+            "output": 65536
+          }
+        }
+      }
+    }
+  },
+  "model": "router/auto"
+}

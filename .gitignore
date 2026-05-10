@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.local
+ai-router.exe
+.ai-router/
+.cache/
+# git worktrees
+.worktrees/
