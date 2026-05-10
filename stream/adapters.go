@@ -1,16 +1,16 @@
 package stream
 
 import (
-	"ai-router/ai"
-	"ai-router/output"
-	"ai-router/runtime"
-	"ai-router/types"
 	"bufio"
 	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/sasin91/penny/ai"
+	"github.com/sasin91/penny/output"
+	"github.com/sasin91/penny/runtime"
+	"github.com/sasin91/penny/types"
 	"io"
 	"net/http"
 	"os"

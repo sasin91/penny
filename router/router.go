@@ -1,10 +1,10 @@
 package router
 
 import (
-	"ai-router/classifier"
-	"ai-router/metrics"
-	"ai-router/runtime"
-	"ai-router/types"
+	"github.com/sasin91/penny/classifier"
+	"github.com/sasin91/penny/metrics"
+	"github.com/sasin91/penny/runtime"
+	"github.com/sasin91/penny/types"
 )
 
 type Candidate struct {

@@ -1,15 +1,15 @@
 package classifier
 
 import (
-	"ai-router/hardware"
-	"ai-router/metrics"
-	"ai-router/output"
-	"ai-router/runtime"
-	"ai-router/types"
 	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/sasin91/penny/hardware"
+	"github.com/sasin91/penny/metrics"
+	"github.com/sasin91/penny/output"
+	"github.com/sasin91/penny/runtime"
+	"github.com/sasin91/penny/types"
 	"log"
 	"net/http"
 	"regexp"

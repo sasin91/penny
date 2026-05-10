@@ -1,8 +1,8 @@
 package stream
 
 import (
-	"ai-router/types"
 	"context"
+	"github.com/sasin91/penny/types"
 	"net/http"
 	"net/http/httptest"
 	"strings"

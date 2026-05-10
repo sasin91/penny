@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Penny</title>
+    <meta name="description" content="Penny is a cost-aware routing and load-balancing layer below OpenCode.">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17130f;
+        --muted: #645a51;
+        --line: #ded4c5;
+        --coin: #d39b2a;
+        --coin-dark: #8c5e13;
+        --paper: #fffaf0;
+        --panel: #ffffff;
+        --green: #286c53;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 18% 18%, rgba(211, 155, 42, 0.22), transparent 26rem),
+          linear-gradient(135deg, #fffaf0 0%, #f6efe2 48%, #e7f0ea 100%);
+      }
+
+      main {
+        width: min(1120px, calc(100% - 32px));
+        min-height: 100vh;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.72fr);
+        gap: 48px;
+        align-items: center;
+        padding: 40px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 56px;
+        font-size: 18px;
+        font-weight: 750;
+      }
+
+      .mark {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--coin-dark);
+        border-radius: 50%;
+        background: linear-gradient(145deg, #f5cf72, var(--coin));
+        color: #392509;
+        box-shadow: 0 10px 24px rgba(140, 94, 19, 0.18);
+        font-weight: 850;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin: 0;
+        font-size: clamp(48px, 8vw, 104px);
+        line-height: 0.92;
+        letter-spacing: 0;
+      }
+
+      h1 em {
+        color: var(--coin-dark);
+        font-style: italic;
+      }
+
+      .lede {
+        max-width: 680px;
+        margin: 28px 0 0;
+        font-size: clamp(18px, 2vw, 24px);
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 36px;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        border: 1px solid var(--ink);
+        border-radius: 7px;
+        background: var(--ink);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 24px 70px rgba(56, 42, 24, 0.12);
+        overflow: hidden;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 16px;
+        padding: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .row:last-child {
+        border-bottom: 0;
+      }
+
+      .label {
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .value {
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.95em;
+        color: var(--coin-dark);
+      }
+
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          align-items: start;
+          padding: 28px 0;
+        }
+
+        .brand {
+          margin-bottom: 42px;
+        }
+
+        .panel {
+          margin-bottom: 24px;
+        }
+
+        .row {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <div class="brand">
+          <div class="mark">P</div>
+          <span>Penny</span>
+        </div>
+        <h1>A <em>Penny</em> for your thoughts?</h1>
+        <p class="lede">Penny is a cost-aware routing and load-balancing layer below OpenCode that prefers local LLMs when possible and only delegates to frontier models when it makes sense.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/sasin91/penny/releases">Download</a>
+          <a class="button secondary" href="https://github.com/sasin91/penny">GitHub</a>
+        </div>
+      </section>
+      <aside class="panel" aria-label="Penny routing summary">
+        <div class="row">
+          <div class="label">Local</div>
+          <div class="value">Simple prompts stay on Ollama or llama.cpp when a local model can handle the job.</div>
+        </div>
+        <div class="row">
+          <div class="label">Smart</div>
+          <div class="value">A classifier chooses the right tier, with explicit hints like <code>@claude</code> or <code>@ollama</code> when you need control.</div>
+        </div>
+        <div class="row">
+          <div class="label">OpenCode</div>
+          <div class="value">Expose Penny as an OpenAI-compatible endpoint and use it from OpenCode with <code>router/auto</code>.</div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

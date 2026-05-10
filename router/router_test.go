@@ -1,9 +1,9 @@
 package router
 
 import (
-	"ai-router/classifier"
-	"ai-router/runtime"
-	"ai-router/types"
+	"github.com/sasin91/penny/classifier"
+	"github.com/sasin91/penny/runtime"
+	"github.com/sasin91/penny/types"
 	"testing"
 )
 

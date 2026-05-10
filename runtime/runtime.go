@@ -1,14 +1,14 @@
 package runtime
 
 import (
-	"ai-router/hardware"
-	"ai-router/output"
-	"ai-router/platform"
 	"bufio"
 	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/sasin91/penny/hardware"
+	"github.com/sasin91/penny/output"
+	"github.com/sasin91/penny/platform"
 	"io"
 	"net/http"
 	"os"

@@ -1,11 +1,11 @@
 package classifier
 
 import (
-	"ai-router/metrics"
-	"ai-router/runtime"
-	"ai-router/types"
 	"context"
 	"encoding/json"
+	"github.com/sasin91/penny/metrics"
+	"github.com/sasin91/penny/runtime"
+	"github.com/sasin91/penny/types"
 	"net/http"
 	"net/http/httptest"
 	"strings"

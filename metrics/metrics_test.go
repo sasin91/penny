@@ -1,8 +1,8 @@
 package metrics
 
 import (
-	"ai-router/types"
 	"context"
+	"github.com/sasin91/penny/types"
 	"path/filepath"
 	"testing"
 	"time"

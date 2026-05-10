@@ -3,6 +3,8 @@ dist/
 .env
 *.local
 ai-router.exe
+penny.exe
+.penny/
 .ai-router/
 .cache/
 # git worktrees

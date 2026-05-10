@@ -1,9 +1,9 @@
 package ai
 
 import (
-	"ai-router/platform"
 	"context"
 	"fmt"
+	"github.com/sasin91/penny/platform"
 	"io"
 	"os"
 	"os/exec"

@@ -1,10 +1,10 @@
 package router
 
 import (
-	"ai-router/output"
-	"ai-router/runtime"
-	"ai-router/types"
 	"fmt"
+	"github.com/sasin91/penny/output"
+	"github.com/sasin91/penny/runtime"
+	"github.com/sasin91/penny/types"
 	"strings"
 )
 

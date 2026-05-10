@@ -1,19 +1,19 @@
 package main
 
 import (
-	"ai-router/classifier"
-	"ai-router/hardware"
-	"ai-router/metrics"
-	"ai-router/output"
-	"ai-router/router"
-	"ai-router/runtime"
-	"ai-router/stream"
-	"ai-router/types"
 	"context"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
+	"github.com/sasin91/penny/classifier"
+	"github.com/sasin91/penny/hardware"
+	"github.com/sasin91/penny/metrics"
+	"github.com/sasin91/penny/output"
+	"github.com/sasin91/penny/router"
+	"github.com/sasin91/penny/runtime"
+	"github.com/sasin91/penny/stream"
+	"github.com/sasin91/penny/types"
 	"log"
 	"net/http"
 	"os"
@@ -84,7 +84,7 @@ func main() {
 		log.Fatalf("Invalid ROUTER_PORT: %q", portRaw)
 	}
 
-	usageStore, usageBackend, usageErr := metrics.NewStore(output.Env("ROUTER_USAGE_DB", ".ai-router/usage.sqlite"), !usageSQLiteEnabled())
+	usageStore, usageBackend, usageErr := metrics.NewStore(output.Env("ROUTER_USAGE_DB", ".penny/usage.sqlite"), !usageSQLiteEnabled())
 	if usageErr != nil {
 		output.EmitEvent("startup.usage_store", map[string]interface{}{
 			"backend": "memory",
@@ -111,7 +111,7 @@ func main() {
 		"status": "listening",
 		"addr":   addr,
 		"url":    "http://localhost:" + strconv.Itoa(port),
-	}, "AI Router listening on http://localhost:%d", port)
+	}, "Penny listening on http://localhost:%d", port)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatal(err)
 	}
@@ -129,7 +129,7 @@ func replaceRuntimeStatus(statuses []runtime.LocalRuntimeStatus, updated runtime
 
 func withPoweredBy(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-Powered-By", "ai-router")
+		w.Header().Set("X-Powered-By", "penny")
 		next(w, r)
 	}
 }
@@ -152,7 +152,7 @@ func handleUsage(w http.ResponseWriter, r *http.Request, usageStore metrics.Stor
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"object":    "router.usage",
+		"object":    "penny.usage",
 		"window":    usageWindow().String(),
 		"summaries": summaries,
 	})

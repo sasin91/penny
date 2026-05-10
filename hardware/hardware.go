@@ -1,9 +1,9 @@
 package hardware
 
 import (
-	"ai-router/output"
-	"ai-router/platform"
 	"fmt"
+	"github.com/sasin91/penny/output"
+	"github.com/sasin91/penny/platform"
 	"os"
 	"runtime"
 	"strings"

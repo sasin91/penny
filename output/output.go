@@ -1,9 +1,9 @@
 package output
 
 import (
-	"ai-router/types"
 	"encoding/json"
 	"fmt"
+	"github.com/sasin91/penny/types"
 	"log"
 	"os"
 	"sort"

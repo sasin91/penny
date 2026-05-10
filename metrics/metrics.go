@@ -1,10 +1,10 @@
 package metrics
 
 import (
-	"ai-router/types"
 	"context"
 	"database/sql"
 	"errors"
+	"github.com/sasin91/penny/types"
 	"os"
 	"path/filepath"
 	"sort"
@@ -154,7 +154,7 @@ type SQLiteStore struct {
 
 func NewSQLiteStore(path string) (*SQLiteStore, error) {
 	if path == "" {
-		path = ".ai-router/usage.sqlite"
+		path = ".penny/usage.sqlite"
 	}
 	if dir := filepath.Dir(path); dir != "." && dir != "" {
 		if err := os.MkdirAll(dir, 0o755); err != nil {

@@ -3,14 +3,14 @@
   "provider": {
     "router": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "AI Router",
+      "name": "Penny",
       "options": {
         "baseURL": "http://localhost:3999/v1",
-        "apiKey": "router-local"
+        "apiKey": "penny-local"
       },
       "models": {
         "auto": {
-          "name": "Auto Router",
+          "name": "Penny Auto",
           "limit": {
             "context": 200000,
             "output": 65536

@@ -1,4 +1,4 @@
-module ai-router
+module github.com/sasin91/penny
 
 go 1.26
 

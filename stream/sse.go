@@ -1,9 +1,9 @@
 package stream
 
 import (
-	"ai-router/types"
 	"encoding/json"
 	"fmt"
+	"github.com/sasin91/penny/types"
 	"net/http"
 )
 
@@ -55,7 +55,7 @@ func (s *Writer) WriteRawData(payload string) error {
 func (s *Writer) WriteChunk(content string) error {
 	s.outputChars += len(content)
 	return s.writeData(map[string]interface{}{
-		"id":     "chatcmpl-router",
+		"id":     "chatcmpl-penny",
 		"object": "chat.completion.chunk",
 		"choices": []map[string]interface{}{
 			{"delta": map[string]string{"content": content}, "index": 0},
